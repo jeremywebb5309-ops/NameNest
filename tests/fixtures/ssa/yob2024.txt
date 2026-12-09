@@ -1,0 +1,6 @@
+Olivia,F,80
+Felicity,F,95
+Emma,F,70
+Noah,M,110
+Rowan,M,10
+Rowan,F,40

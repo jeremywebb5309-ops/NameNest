@@ -1,0 +1,53 @@
+# NameNest roadmap
+
+Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not started
+
+## Phase 1 — Functional mobile MVP ✅ (pending your on-device test)
+- ✅ Expo SDK 58 + TypeScript + Expo Router project, Git repository
+- ✅ Design system (palette, Playfair Display + Inter, spacing, cards, light/dark)
+- ✅ Native bottom tabs: Discover · Explore · Builder · Favorites · Together; Profile modal
+- ✅ Onboarding (10 optional questions, skippable, stored on device)
+- ✅ Seed database: 217 names with meanings, origins, styles, nicknames, biblical notes, dispute flags
+- ✅ Swipe discovery with like / pass / save / undo / details / share / middle-name shortcut, haptics, button alternatives
+- ✅ Search + filters (gender, style, origin, syllables, length, first/last letter, biblical, popularity*) + 13 curated collections
+- ✅ Name detail profiles with sources and verification status
+- ✅ Favorites (ranked, shortlist, share), liked names, saved combinations
+- ✅ Name Builder: compatibility score 0–100 with explanations, middle-name suggestions, sibling checks, save combos
+- ✅ Local persistence (versioned), loading / empty / error states
+- ✅ 36 automated tests, TypeScript strict, ESLint clean, iOS + Android bundles build
+- 🟡 SSA popularity import script (tested on sample files; real data not yet imported)
+- ⬜ **You: test on a physical iPhone and Android phone** (see README)
+
+## Phase 2 — Connected application
+- 🟡 Supabase schema with row-level security, partner invites/matches functions (tested locally)
+- ⬜ Create Supabase project (free tier) and apply migration
+- ⬜ Import SSA data into `name_popularity`; expand name table
+- ⬜ Sign in with Apple / Google / email (Supabase Auth); secure token storage
+- ⬜ `SupabaseNameRepository`; sync likes, favorites, combos (offline-first)
+- ⬜ Partner invites (code + link), mutual matches with celebration, shared shortlist
+- ⬜ Data export + in-app account deletion
+- ⬜ Begin meaning/origin verification pass
+
+## Phase 3 — Monetisation & intelligence
+- ⬜ Development builds (`expo-dev-client`)
+- ⬜ RevenueCat (one-time $14.99 premium, restore purchases, server-side entitlements)
+- ⬜ AI naming assistant via Supabase Edge Function (rate limits, caching, validation)
+- ⬜ Analytics provider (PostHog suggested) behind the existing event facade
+- ⬜ AdMob integration behind a feature flag (off), consent/ATT flows
+
+## Phase 4 — Production launch
+- ⬜ App icon, splash, store screenshots · privacy policy & terms · store privacy labels
+- ⬜ Accessibility audit (VoiceOver/TalkBack), performance pass, security review
+- ⬜ TestFlight + Google Play internal testing
+
+## Phase 5 — Growth
+- ⬜ SEO website (/names/felicity, /biblical-girl-names, …) on the shared database
+- ⬜ Referrals, social sharing cards, international data
+
+## Technical debt / open issues
+- Name meanings are unverified drafts (see DATA_SOURCES.md).
+- Popularity filter and "Outside the top 1,000" collection are inactive until SSA data is imported.
+- Favorites reordering uses up/down arrows; drag-to-reorder would feel nicer.
+- Discovery loads the whole local list (fine for 217 names); Phase 2 must page from the server.
+- Placeholder app icon/splash from the Expo template.
+- Bundle ID `com.namenest.app` is a placeholder pending trademark/domain checks.
