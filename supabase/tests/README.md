@@ -8,8 +8,8 @@ with plain PostgreSQL. It is never deployed.
 Run against a throwaway database:
 
 ```bash
-createdb namenest_test
-psql -d namenest_test -v ON_ERROR_STOP=1 \
+createdb nestofnames_test
+psql -d nestofnames_test -v ON_ERROR_STOP=1 \
   -f supabase/tests/00_supabase_stub.sql \
   -f supabase/migrations/20261209000000_initial_schema.sql \
   -f supabase/tests/10_rls.sql

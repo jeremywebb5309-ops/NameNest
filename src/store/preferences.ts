@@ -51,7 +51,7 @@ export const usePreferences = create<PreferencesState>()(
       resetProfile: () => set({ profile: DEFAULT_PROFILE, onboardingComplete: false }),
     }),
     {
-      name: 'namenest.preferences',
+      name: 'nestofnames.preferences',
       version: 1,
       storage: persistStorage,
       partialize: (s) => ({ onboardingComplete: s.onboardingComplete, profile: s.profile }),

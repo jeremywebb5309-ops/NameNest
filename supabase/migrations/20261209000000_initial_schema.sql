@@ -1,4 +1,4 @@
--- NameNest initial schema (Phase 2 — prepared, not yet deployed).
+-- Nest of Names initial schema (Phase 2 — prepared, not yet deployed).
 --
 -- Principles
 -- * Name data is public read-only reference data.

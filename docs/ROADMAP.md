@@ -1,4 +1,4 @@
-# NameNest roadmap
+# Nest of Names roadmap
 
 Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not started
 
@@ -50,4 +50,4 @@ Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not start
 - Favorites reordering uses up/down arrows; drag-to-reorder would feel nicer.
 - Discovery loads the whole local list (fine for 217 names); Phase 2 must page from the server.
 - Placeholder app icon/splash from the Expo template.
-- Bundle ID `com.namenest.app` is a placeholder pending trademark/domain checks.
+- Bundle ID and Android package are `com.nestofnames.app` (not yet registered in either store); a trademark check on the name is still to do.
