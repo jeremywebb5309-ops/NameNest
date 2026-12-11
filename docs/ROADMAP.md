@@ -18,6 +18,14 @@ Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not start
 - 🟡 SSA popularity import script (tested on sample files; real data not yet imported)
 - ⬜ **You: test on a physical iPhone and Android phone** (see README)
 
+## Web launch (soft launch Dec 18, public Dec 22, 2026)
+- ✅ Phone-width column on desktop, bottom tab bar with icons, per-screen browser tab titles
+- ✅ Copy-link fallback where the browser has no share sheet
+- ✅ Add to Home Screen: web manifest, icons, iPhone meta tags, install suggestion on Favorites
+- ✅ Page description and link-preview tags (`public/index.html`, `public/og-image.png`)
+- 🟡 Web icon and preview image use a simple "N" stand-in mark until the real icon is designed
+- ⬜ Static hosting at nestofnames.com (with single-page app fallback)
+
 ## Phase 2 — Connected application
 - 🟡 Supabase schema with row-level security, partner invites/matches functions (tested locally)
 - ⬜ Create Supabase project (free tier) and apply migration

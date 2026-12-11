@@ -11,6 +11,7 @@ import { shareName } from '@/services/share';
 import { useInteractions } from '@/store/interactions';
 import { useTheme } from '@/theme';
 import { STYLE_LABELS } from '@/types/name';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 function Row({ label, value }: { label: string; value?: string | null }) {
   const theme = useTheme();
@@ -30,6 +31,7 @@ export default function NameDetailScreen() {
   const theme = useTheme();
   const query = useName(id);
   const name = query.data;
+  usePageTitle(name?.name);
   const isFav = useInteractions((s) => (id ? s.favorites.includes(id) : false));
   const decision = useInteractions((s) => (id ? s.decisions[id] : undefined));
   const toggleFavorite = useInteractions((s) => s.toggleFavorite);

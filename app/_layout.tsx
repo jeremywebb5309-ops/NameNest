@@ -11,7 +11,11 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Toast } from '@/components/Toast';
+import { WebFrame } from '@/components/WebFrame';
 import { track } from '@/services/analytics';
+// Registers the browser's install listener as early as possible (web only).
+import '@/services/installPrompt';
 import { usePreferences } from '@/store/preferences';
 import { useTheme } from '@/theme';
 
@@ -66,22 +70,25 @@ export default function RootLayout() {
             }}
           >
             <StatusBar style={theme.dark ? 'light' : 'dark'} />
-            <Stack
-              screenOptions={{
-                headerShadowVisible: false,
-                headerStyle: { backgroundColor: theme.colors.background },
-                headerTintColor: theme.colors.text,
-                headerTitleStyle: { fontFamily: theme.fonts.serif, fontSize: 18 },
-                headerBackButtonDisplayMode: 'minimal',
-                contentStyle: { backgroundColor: theme.colors.background },
-              }}
-            >
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
-              <Stack.Screen name="name/[id]" options={{ title: '' }} />
-              <Stack.Screen name="collection/[slug]" options={{ title: '' }} />
-              <Stack.Screen name="profile" options={{ presentation: 'modal', title: 'Profile & settings' }} />
-            </Stack>
+            <WebFrame>
+              <Stack
+                screenOptions={{
+                  headerShadowVisible: false,
+                  headerStyle: { backgroundColor: theme.colors.background },
+                  headerTintColor: theme.colors.text,
+                  headerTitleStyle: { fontFamily: theme.fonts.serif, fontSize: 18 },
+                  headerBackButtonDisplayMode: 'minimal',
+                  contentStyle: { backgroundColor: theme.colors.background },
+                }}
+              >
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                <Stack.Screen name="onboarding" options={{ headerShown: false, gestureEnabled: false, animation: 'fade' }} />
+                <Stack.Screen name="name/[id]" options={{ title: '' }} />
+                <Stack.Screen name="collection/[slug]" options={{ title: '' }} />
+                <Stack.Screen name="profile" options={{ presentation: 'modal', title: 'Profile & settings' }} />
+              </Stack>
+              <Toast />
+            </WebFrame>
           </ThemeProvider>
         </QueryClientProvider>
       </SafeAreaProvider>

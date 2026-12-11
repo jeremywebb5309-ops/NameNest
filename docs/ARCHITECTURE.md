@@ -56,4 +56,11 @@ Builder ─▶ scoreFullName() / suggestMiddleNames()  (pure functions, offline)
 
 - Phase 1 uses only modules included in **Expo Go**, so it runs on a phone without a custom build.
 - RevenueCat, AdMob and push notifications need **development builds** (`eas build --profile development`) — planned for Phase 3; `expo-dev-client` will be added then.
-- The web target is used only for automated screenshots/verification. The future SEO website should be a separate project (e.g. Next.js) reading the same Supabase database.
+- **Web app (nestofnames.com):** the same code runs in the browser via react-native-web as a single-page app (`npx expo export --platform web` → `dist/`). Web-only pieces:
+  - `public/index.html` (page title, description, link-preview tags, manifest and icon links) and the rest of `public/` (manifest, Home Screen icons, `og-image.png`), copied to the site root on export.
+  - `app/(tabs)/_layout.web.tsx`: a bottom tab bar with icons (native tabs render on the web as a text-only menu).
+  - `WebFrame` keeps the app in a 480px column on wide screens; `usePageTitle` sets the browser tab title per screen.
+  - Sharing uses the browser's share sheet where there is one and copies the text and link otherwise (`src/services/share.ts`).
+  - `InstallBanner` (Favorites) suggests adding the site to the Home Screen, because saved names live in browser storage.
+  - Hosting must serve `index.html` for unknown paths (single-page app fallback) so links like `/name/felicity` open.
+- The future SEO website should be a separate project (e.g. Next.js) reading the same Supabase database.

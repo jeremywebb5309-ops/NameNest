@@ -12,6 +12,7 @@ import { useNameSearch } from '@/hooks/useNames';
 import { track } from '@/services/analytics';
 import { useTheme, cardShadow } from '@/theme';
 import type { GenderUsage, NameFilters } from '@/types/name';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const GENDERS: { value: GenderUsage | 'any'; label: string }[] = [
   { value: 'any', label: 'All' },
@@ -22,6 +23,7 @@ const GENDERS: { value: GenderUsage | 'any'; label: string }[] = [
 
 export default function ExploreScreen() {
   const theme = useTheme();
+  usePageTitle('Explore');
   const insets = useSafeAreaInsets();
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<NameFilters>({ gender: 'any' });

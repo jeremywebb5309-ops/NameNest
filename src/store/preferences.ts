@@ -32,11 +32,14 @@ export const DEFAULT_PROFILE: UserProfile = {
 type PreferencesState = {
   hydrated: boolean;
   onboardingComplete: boolean;
+  /** Web only: the person closed the "add to Home Screen" suggestion. */
+  installPromptDismissed: boolean;
   profile: UserProfile;
   updateProfile: (patch: Partial<UserProfile>) => void;
   completeOnboarding: () => void;
   restartOnboarding: () => void;
   resetProfile: () => void;
+  dismissInstallPrompt: () => void;
 };
 
 export const usePreferences = create<PreferencesState>()(
@@ -44,17 +47,23 @@ export const usePreferences = create<PreferencesState>()(
     (set) => ({
       hydrated: false,
       onboardingComplete: false,
+      installPromptDismissed: false,
       profile: DEFAULT_PROFILE,
       updateProfile: (patch) => set((s) => ({ profile: { ...s.profile, ...patch } })),
       completeOnboarding: () => set({ onboardingComplete: true }),
       restartOnboarding: () => set({ onboardingComplete: false }),
       resetProfile: () => set({ profile: DEFAULT_PROFILE, onboardingComplete: false }),
+      dismissInstallPrompt: () => set({ installPromptDismissed: true }),
     }),
     {
       name: 'nestofnames.preferences',
       version: 1,
       storage: persistStorage,
-      partialize: (s) => ({ onboardingComplete: s.onboardingComplete, profile: s.profile }),
+      partialize: (s) => ({
+        onboardingComplete: s.onboardingComplete,
+        installPromptDismissed: s.installPromptDismissed,
+        profile: s.profile,
+      }),
       merge: (persisted, current) => {
         const p = (persisted ?? {}) as Partial<PreferencesState>;
         return { ...current, ...p, profile: { ...DEFAULT_PROFILE, ...(p.profile ?? {}) } };

@@ -13,6 +13,7 @@ import { useInteractions } from '@/store/interactions';
 import { discoveryGender, usePreferences } from '@/store/preferences';
 import { useTheme } from '@/theme';
 import type { GenderUsage, NameWithPopularity } from '@/types/name';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 type GenderFilter = GenderUsage | 'any';
 const GENDER_OPTIONS: { value: GenderFilter; label: string }[] = [
@@ -25,6 +26,7 @@ const GENDER_OPTIONS: { value: GenderFilter; label: string }[] = [
 export default function DiscoverScreen() {
   const theme = useTheme();
   const profile = usePreferences((s) => s.profile);
+  usePageTitle('Discover');
   const [gender, setGender] = useState<GenderFilter>(() => discoveryGender(profile.babyGender));
   const decisions = useInteractions((s) => s.decisions);
   const favorites = useInteractions((s) => s.favorites);
