@@ -18,7 +18,7 @@ Everything runs on the phone with no account and no servers. See
 | Discover (swipe), Explore (search/filters/collections), Name Builder, Favorites | Working, data stored on device |
 | Together (partner matching) | Explains the feature; **real matching needs accounts (Phase 2)** |
 | Popularity rankings | Import script ready; **official data not imported yet** |
-| Name meanings | 217 editorial drafts, **pending source verification** |
+| Name meanings | 958 editorial drafts, **pending source verification** |
 | Accounts, cloud sync, purchases, AI, ads | Not active (database design is prepared and tested) |
 
 ## Run it on your phone (no Mac or Android Studio needed)

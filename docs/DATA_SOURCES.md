@@ -8,15 +8,18 @@
 5. Meaning-based collections ("names that mean joy") exclude disputed meanings.
 
 ## Current dataset (Phase 1)
-- `src/data/names.seed.ts` — 217 names (girls, boys, gender-neutral).
+- 958 names: 431 girls, 461 boys, 66 gender-neutral.
+- `src/data/names.seed.ts` — the original 217-name starter set, and the code that turns rows into records.
+- `src/data/names.popular.girls.ts`, `names.popular.boys.ts`, `names.popular.neutral.ts` — 741 popular US names added in December 2026. They were picked from common recent US usage; their ranks are not stored and come only from the SSA import below. Where an etymology is unclear, the meaning describes what the name is named for (a place, a family name, a plant) rather than guessing.
+- Shared row format: `src/data/nameRows.ts`.
 - Written by the Nest of Names team from widely documented etymologies. **All records are `needs_review` or `disputed`; none are marked verified yet.**
 - Biblical references cite chapters of the King James Version (public domain).
-- Automated checks (`tests/seedData.test.ts`): unique IDs, valid styles, disputed records explain themselves, biblical names cite a verse, syllable counts sanity-checked.
+- Automated checks (`tests/seedData.test.ts`): unique IDs, each spelling listed once, valid styles, disputed records explain themselves, biblical names cite a verse, syllable counts sanity-checked.
 
 ## Popularity (United States)
 - Source: Social Security Administration national baby-name data, https://www.ssa.gov/oact/babynames/limits.html — a US Government work (public domain).
 - Import: download `names.zip`, unzip, then `npm run data:import-ssa -- /path/to/unzipped/folder`.
-- Output: `src/data/popularity.generated.json` (rank, births, peak year, 5-year series per seed name). Ranks beyond 1,000 are shown as "outside the top 1,000", matching SSA's published lists.
+- Output: `src/data/popularity.generated.json` (rank, births, peak year, 5-year series per name in every `src/data/names.*.ts` file). Ranks beyond 1,000 are shown as "outside the top 1,000", matching SSA's published lists.
 - **Status: not yet imported.** The development container's network could not reach ssa.gov. The app handles missing data gracefully ("popularity data coming soon").
 - Attribution to display in-app and on the website: "Popularity data: U.S. Social Security Administration."
 

@@ -32,7 +32,11 @@ for (const f of files) {
   years.set(year, rankYear(parseYearFile(readFileSync(join(dir, f), 'utf8'))));
 }
 
-const seed = extractSeedNames(readFileSync(join(root, 'src/data/names.seed.ts'), 'utf8'));
+// Every name data file: the starter set (names.seed.ts) and the popular lists (names.popular.*.ts).
+const dataDir = join(root, 'src/data');
+const seed = readdirSync(dataDir)
+  .filter((f) => /^names\..+\.ts$/.test(f))
+  .flatMap((f) => extractSeedNames(readFileSync(join(dataDir, f), 'utf8')));
 const out: Record<string, PopularitySummary> = {};
 let missing = 0;
 for (const { name, gender } of seed) {

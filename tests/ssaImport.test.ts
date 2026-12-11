@@ -1,4 +1,4 @@
-import { readFileSync } from 'fs';
+import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { extractSeedNames, parseYearFile, rankYear, summarize, type YearRanks } from '../scripts/ssa-core';
 
@@ -41,9 +41,12 @@ describe('SSA import core', () => {
     expect(summarize('Zebedee', 'boy', load())).toBeNull();
   });
 
-  it('extracts every seed name', () => {
-    const src = readFileSync(join(__dirname, '../src/data/names.seed.ts'), 'utf8');
+  it('extracts every name from all name data files', () => {
+    const dataDir = join(__dirname, '../src/data');
+    const extracted = readdirSync(dataDir)
+      .filter((f) => /^names\..+\.ts$/.test(f))
+      .flatMap((f) => extractSeedNames(readFileSync(join(dataDir, f), 'utf8')));
     const { SEED_NAMES } = require('@/data/names.seed');
-    expect(extractSeedNames(src)).toHaveLength(SEED_NAMES.length);
+    expect(extracted).toHaveLength(SEED_NAMES.length);
   });
 });
