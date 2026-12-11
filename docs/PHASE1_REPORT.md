@@ -5,7 +5,7 @@ Date: 9 December 2026
 ## What was completed
 - **Project foundation:** Expo SDK 58, React Native 0.88, React 19.3, TypeScript (strict), Expo Router, Git. All native libraries pinned to the versions Expo certifies for SDK 58.
 - **Design system:** ivory/sage/olive/taupe/terracotta palette with accessible text contrast, Playfair Display + Inter (open-licensed), rounded cards, soft shadows, 48pt touch targets, full **dark mode**, respects system **text size** (capped so layouts don't break).
-- **Navigation:** native bottom tabs (Discover, Explore, Builder, Favorites, Together) + Profile modal; deep-link scheme `namenest://`.
+- **Navigation:** native bottom tabs (Discover, Explore, Builder, Favorites, Together) + Profile modal; deep-link scheme `nestofnames://`.
 - **Onboarding:** 10 optional questions (name, baby gender, last name, siblings, styles, origins, meanings, popularity, length, partner). "Skip this question" and "Skip to names" on every step. Stored only on the device.
 - **Name database:** 217 names. Every record has meaning, origin, styles, syllables, nicknames, variants; biblical names cite a KJV chapter; 30+ names with genuinely uncertain origins are flagged "disputed" and explain why. **Nothing is marked verified** — all meanings are editorial drafts awaiting source checks (see `DATA_SOURCES.md`).
 - **Discover:** swipeable cards (gestures run on the phone's UI thread for smoothness), like/pass/save/undo/details/share buttons as alternatives, "LOVE IT / NOT FOR US" stamps, haptic feedback, deck ordered by onboarding preferences, never suggests a sibling's name, passed names stay hidden until reset.
@@ -60,7 +60,7 @@ Date: 9 December 2026
 2. Import SSA popularity data (enables rankings, the popularity filter and "Outside the top 1,000").
 3. Start the meaning/origin verification pass on the 217 names.
 4. Phase 2: create a free Supabase project, apply the migration, add Sign in with Apple/Google, sync favorites, then partner invites and matching.
-5. Commission a real app icon and splash screen; check trademark/domain for the final name.
+5. Commission a real app icon and splash screen; check trademark for the final name (domain nestofnames.com is secured).
 
 ## Files
 New project; all files are new. Key ones:

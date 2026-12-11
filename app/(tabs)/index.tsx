@@ -77,7 +77,7 @@ export default function DiscoverScreen() {
     <Screen>
       <View style={{ gap: theme.spacing.md }}>
         <ScreenHeader
-          overline={profile.parentName ? `Welcome back, ${profile.parentName}` : 'NameNest'}
+          overline={profile.parentName ? `Welcome back, ${profile.parentName}` : 'Nest of Names'}
           title="Discover"
           right={
             <IconButton

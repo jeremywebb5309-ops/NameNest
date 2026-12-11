@@ -9,7 +9,7 @@
 
 ## Current dataset (Phase 1)
 - `src/data/names.seed.ts` — 217 names (girls, boys, gender-neutral).
-- Written by the NameNest team from widely documented etymologies. **All records are `needs_review` or `disputed`; none are marked verified yet.**
+- Written by the Nest of Names team from widely documented etymologies. **All records are `needs_review` or `disputed`; none are marked verified yet.**
 - Biblical references cite chapters of the King James Version (public domain).
 - Automated checks (`tests/seedData.test.ts`): unique IDs, valid styles, disputed records explain themselves, biblical names cite a verse, syllable counts sanity-checked.
 

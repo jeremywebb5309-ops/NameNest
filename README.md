@@ -1,11 +1,11 @@
-# NameNest
+# Nest of Names
 
 *Find a name you'll love for a lifetime.*
 
-NameNest helps expecting parents discover, personalise, compare and agree on a
+Nest of Names helps expecting parents discover, personalise, compare and agree on a
 baby name. It is a native iOS and Android app built with React Native and Expo.
 
-> "NameNest" is a working name until trademark, domain and app-store checks are done.
+> The web app will live at nestofnames.com. A trademark check on the name is still to do before the store launch.
 
 ## Status
 

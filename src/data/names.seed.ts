@@ -1,8 +1,8 @@
 /**
- * NameNest starter dataset (~200 names).
+ * Nest of Names starter dataset (~200 names).
  *
  * PROVENANCE — please read before editing:
- * - Meanings and origins were written by the NameNest team from widely
+ * - Meanings and origins were written by the Nest of Names team from widely
  *   documented etymologies. They are NOT copied from Nameberry, Behind the
  *   Name, or any other proprietary source.
  * - Every record starts as `needs_review`. Before launch each record must be
@@ -34,7 +34,7 @@ type Extra = {
 type Row = [string, GenderUsage, string, string, string, number, string, string, Extra?];
 
 const EDITORIAL_SOURCE = {
-  label: 'NameNest editorial draft — pending source verification',
+  label: 'Nest of Names editorial draft — pending source verification',
 };
 
 const ROWS: Row[] = [

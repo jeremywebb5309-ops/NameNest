@@ -83,7 +83,7 @@ export default function OnboardingScreen() {
         return (
           <View style={{ gap: theme.spacing.lg }}>
             <AppText variant="overline" muted>
-              Welcome to NameNest
+              Welcome to Nest of Names
             </AppText>
             <AppText variant="display">Find a name you’ll love for a lifetime.</AppText>
             <AppText muted>

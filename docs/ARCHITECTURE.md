@@ -1,8 +1,8 @@
-# NameNest architecture
+# Nest of Names architecture
 
 Plain-language summary first, details after.
 
-**In one paragraph:** NameNest is one TypeScript codebase that builds a real
+**In one paragraph:** Nest of Names is one TypeScript codebase that builds a real
 native iPhone app and a real native Android app (via React Native + Expo).
 Screens never talk to data directly; they ask a small "repository" service.
 Today that service reads a name list bundled inside the app and saves your
@@ -31,7 +31,7 @@ tests/                Automated tests (Jest)
 | # | Decision | Why | Reversible? |
 |---|---|---|---|
 | 1 | **Expo SDK 58 / React Native 0.88 / React 19.3**, latest stable at project start (Dec 2026) | Longest support window; Expo Go runs Phase 1 with no native build | Upgrades are routine (`npx expo install --fix`) |
-| 2 | **Expo Router, root `app/` folder**, native tabs (`expo-router/native-tabs`) | Real UITabBar / Material bottom navigation, deep links for free (`namenest://names/...`) | Yes |
+| 2 | **Expo Router, root `app/` folder**, native tabs (`expo-router/native-tabs`) | Real UITabBar / Material bottom navigation, deep links for free (`nestofnames://names/...`) | Yes |
 | 3 | **`NameRepository` interface** with a local implementation | Screens don't change when data moves to Supabase; easy to mock in tests | Yes — swap in `src/services/index.ts` |
 | 4 | **TanStack Query** for all data reads, even local ones | Loading/error/pagination states already exist when data goes remote | Yes |
 | 5 | **Zustand + AsyncStorage** for preferences, swipes, favorites, combos | Tiny, works offline, versioned for migrations; becomes the offline cache in Phase 2 | Yes |

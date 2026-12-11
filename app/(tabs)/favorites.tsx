@@ -31,7 +31,7 @@ export default function FavoritesScreen() {
 
   const shareShortlist = () => {
     const names = (saved.data ?? []).filter((n) => shortlist.includes(n.id)).map((n) => n.name);
-    if (names.length) shareText(`Our NameNest shortlist: ${names.join(', ')}`);
+    if (names.length) shareText(`Our Nest of Names shortlist: ${names.join(', ')}`);
   };
 
   return (

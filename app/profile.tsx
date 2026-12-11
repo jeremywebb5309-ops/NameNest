@@ -126,7 +126,7 @@ export default function ProfileScreen() {
 
       <View style={{ gap: 4 }}>
         <AppText variant="caption" muted center>
-          NameNest 0.1.0 (development preview)
+          Nest of Names 0.1.0 (development preview)
         </AppText>
         <AppText variant="caption" muted center>
           {nameRepository.hasPopularityData()

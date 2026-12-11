@@ -117,7 +117,7 @@ export const useInteractions = create<InteractionsState>()(
       clearAll: () => set({ decisions: {}, favorites: [], shortlist: [], combinations: [], history: [] }),
     }),
     {
-      name: 'namenest.interactions',
+      name: 'nestofnames.interactions',
       version: 1,
       storage: persistStorage,
       partialize: ({ decisions, favorites, shortlist, combinations, history }) => ({

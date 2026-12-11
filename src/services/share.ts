@@ -6,7 +6,7 @@ export async function shareName(name: BabyName): Promise<boolean> {
   const meaning = name.verification === 'disputed' ? '' : ` — "${name.meaning}"`;
   try {
     const result = await Share.share({
-      message: `${name.name}${meaning} (${name.origin}). Found on NameNest.`,
+      message: `${name.name}${meaning} (${name.origin}). Found on Nest of Names.`,
     });
     return result.action === Share.sharedAction;
   } catch {
