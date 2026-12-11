@@ -1,5 +1,6 @@
 /**
- * Nest of Names starter dataset (~200 names).
+ * Nest of Names name dataset: the original hand-picked starter set (this file)
+ * plus popular US names in names.popular.*.ts.
  *
  * PROVENANCE — please read before editing:
  * - Meanings and origins were written by the Nest of Names team from widely
@@ -18,20 +19,13 @@
  * Row format (compact to keep the file reviewable):
  * [name, gender, origin, meaning, styles, syllables, nicknames, variants, extra?]
  */
-import type { BabyName, GenderUsage, NamingStyle } from '@/types/name';
+import type { BabyName, NamingStyle } from '@/types/name';
 import { normalizeName } from '@/utils/text';
 
-type Extra = {
-  /** Biblical or historical note. */
-  sig?: string;
-  /** Biblical reference (KJV), marks the name as biblical. */
-  bible?: string;
-  pron?: string;
-  /** If present the record is marked disputed and this note is shown. */
-  dispute?: string;
-};
-
-type Row = [string, GenderUsage, string, string, string, number, string, string, Extra?];
+import type { Row } from './nameRows';
+import { POPULAR_BOY_ROWS } from './names.popular.boys';
+import { POPULAR_GIRL_ROWS } from './names.popular.girls';
+import { POPULAR_NEUTRAL_ROWS } from './names.popular.neutral';
 
 const EDITORIAL_SOURCE = {
   label: 'Nest of Names editorial draft — pending source verification',
@@ -1667,4 +1661,6 @@ function toRecord(row: Row): BabyName {
   };
 }
 
-export const SEED_NAMES: BabyName[] = ROWS.map(toRecord);
+const ALL_ROWS: Row[] = [...ROWS, ...POPULAR_GIRL_ROWS, ...POPULAR_BOY_ROWS, ...POPULAR_NEUTRAL_ROWS];
+
+export const SEED_NAMES: BabyName[] = ALL_ROWS.map(toRecord);

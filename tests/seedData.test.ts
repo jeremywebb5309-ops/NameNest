@@ -8,6 +8,20 @@ describe('seed dataset integrity', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('lists each spelling only once (search and the builder look names up by spelling)', () => {
+    const spellings = SEED_NAMES.map((n) => n.normalized);
+    const dupes = spellings.filter((s, i) => spellings.indexOf(s) !== i);
+    expect(dupes).toEqual([]);
+  });
+
+  it('covers popular names for every gender', () => {
+    const count = (g: string) => SEED_NAMES.filter((n) => n.gender === g).length;
+    expect(SEED_NAMES.length).toBeGreaterThanOrEqual(900);
+    expect(count('girl')).toBeGreaterThanOrEqual(400);
+    expect(count('boy')).toBeGreaterThanOrEqual(400);
+    expect(count('neutral')).toBeGreaterThanOrEqual(50);
+  });
+
   it('uses only known styles and sane fields', () => {
     for (const n of SEED_NAMES) {
       expect(n.name).toMatch(/^[A-Z][a-zA-Z]+$/);

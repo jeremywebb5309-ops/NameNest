@@ -7,7 +7,7 @@ Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not start
 - ✅ Design system (palette, Playfair Display + Inter, spacing, cards, light/dark)
 - ✅ Native bottom tabs: Discover · Explore · Builder · Favorites · Together; Profile modal
 - ✅ Onboarding (10 optional questions, skippable, stored on device)
-- ✅ Seed database: 217 names with meanings, origins, styles, nicknames, biblical notes, dispute flags
+- ✅ Seed database: 958 names (217 starter + 741 popular US names) with meanings, origins, styles, nicknames, biblical notes, dispute flags
 - ✅ Swipe discovery with like / pass / save / undo / details / share / middle-name shortcut, haptics, button alternatives
 - ✅ Search + filters (gender, style, origin, syllables, length, first/last letter, biblical, popularity*) + 13 curated collections
 - ✅ Name detail profiles with sources and verification status
@@ -56,6 +56,6 @@ Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not start
 - Name meanings are unverified drafts (see DATA_SOURCES.md).
 - Popularity filter and "Outside the top 1,000" collection are inactive until SSA data is imported.
 - Favorites reordering uses up/down arrows; drag-to-reorder would feel nicer.
-- Discovery loads the whole local list (fine for 217 names); Phase 2 must page from the server.
+- Discovery loads the whole local list (fine for about 1,000 names); Phase 2 must page from the server.
 - Placeholder app icon/splash from the Expo template.
 - Bundle ID and Android package are `com.nestofnames.app` (not yet registered in either store); a trademark check on the name is still to do.
