@@ -1,3 +1,4 @@
+import { CHECKED_NAMES } from '@/data/nameSources';
 import { SEED_NAMES } from '@/data/names.seed';
 import { NAMING_STYLES } from '@/types/name';
 import { estimateSyllables } from '@/utils/text';
@@ -35,8 +36,25 @@ describe('seed dataset integrity', () => {
     }
   });
 
-  it('never presents unverified data as verified', () => {
-    for (const n of SEED_NAMES) expect(n.verification).not.toBe('verified');
+  it('only marks a record verified when it cites a checked source', () => {
+    for (const n of SEED_NAMES.filter((x) => x.verification === 'verified')) {
+      expect(n.sources.some((s) => s.label.includes('pending source verification'))).toBe(false);
+      expect(n.sources.some((s) => Boolean(s.url) || s.label.startsWith('Bible'))).toBe(true);
+    }
+    for (const n of SEED_NAMES.filter((x) => x.verification === 'needs_review')) {
+      expect(n.sources.some((s) => s.label.includes('pending source verification'))).toBe(true);
+    }
+  });
+
+  it('every checked source belongs to a name in the dataset, on Wikipedia or Wiktionary', () => {
+    const spellings = new Set(SEED_NAMES.map((n) => n.name));
+    for (const name of CHECKED_NAMES) expect(spellings).toContain(name);
+    for (const n of SEED_NAMES) {
+      for (const s of n.sources.filter((x) => x.url)) {
+        expect(s.url).toMatch(/^https:\/\/en\.(wikipedia|wiktionary)\.org\/wiki\/\S+$/);
+        expect(s.license).toBe('CC BY-SA 4.0');
+      }
+    }
   });
 
   it('every disputed record explains the dispute, and every "Uncertain" meaning is disputed', () => {

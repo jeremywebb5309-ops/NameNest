@@ -12,7 +12,9 @@
 - `src/data/names.seed.ts` — the original 217-name starter set, and the code that turns rows into records.
 - `src/data/names.popular.girls.ts`, `names.popular.boys.ts`, `names.popular.neutral.ts` — 741 popular US names added in December 2026. They were picked from common recent US usage; their ranks are not stored and come only from the SSA import below. Where an etymology is unclear, the meaning describes what the name is named for (a place, a family name, a plant) rather than guessing.
 - Shared row format: `src/data/nameRows.ts`.
-- Written by the Nest of Names team from widely documented etymologies. **All records are `needs_review` or `disputed`; none are marked verified yet.**
+- Written by the Nest of Names team from widely documented etymologies.
+- **Verification status (December 11, 2026):** 323 names checked against Wikipedia or Wiktionary. 230 are `verified`, 44 are `disputed` with the page cited, and 49 stay `needs_review` because the pages gave no etymology or only partly supported the entry. The other 635 names have not been checked yet: 568 are `needs_review` and 67 are `disputed` without a cited page.
+- Checked pages are listed in `src/data/nameSources.ts`. A listed name shows the page as its source (CC BY-SA 4.0) and is `verified` unless its row has a dispute note.
 - Biblical references cite chapters of the King James Version (public domain).
 - Automated checks (`tests/seedData.test.ts`): unique IDs, each spelling listed once, valid styles, disputed records explain themselves, biblical names cite a verse, syllable counts sanity-checked.
 
@@ -28,7 +30,8 @@
    - Wiktionary etymology sections (CC BY-SA 4.0 — facts may be used; if quoting text, attribute and share-alike)
    - Public-domain lexicons (e.g. Strong's Concordance, 1890) for Hebrew/Greek biblical names
    - Academic dictionaries of given names (cite; do not copy prose)
-2. Add the citation to `sources`, set `verification: 'verified'`.
+   - Wikipedia given-name articles (CC BY-SA 4.0), used where Wiktionary has no given-name etymology
+2. Add the page to `CHECKED_PAGES` in `src/data/nameSources.ts` (the record then cites it and becomes `verified`), after fixing the row so it says only what the page supports, in our own words.
 3. If sources disagree, set `disputed` and write a neutral `disputeNote`.
 4. Pronunciations: only add when unambiguous; prefer simple respellings.
 
