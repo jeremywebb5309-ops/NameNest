@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { AppText, Card, Screen, ScreenHeader } from '@/components';
 import { useInteractions } from '@/store/interactions';
 import { useTheme } from '@/theme';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const STEPS = [
   { icon: 'link-outline', title: 'Invite your partner', body: 'Share a private invite code or link.' },
@@ -17,6 +18,7 @@ const STEPS = [
  */
 export default function TogetherScreen() {
   const theme = useTheme();
+  usePageTitle('Together');
   const likes = useInteractions((s) => Object.values(s.decisions).filter((d) => d === 'like').length);
   return (
     <Screen scroll>

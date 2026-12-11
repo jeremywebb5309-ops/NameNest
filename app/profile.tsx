@@ -7,6 +7,7 @@ import { usePreferences } from '@/store/preferences';
 import { useTheme } from '@/theme';
 import { NAMING_STYLES, STYLE_LABELS, type BabyGender } from '@/types/name';
 import { cleanNameInput } from '@/utils/text';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const GENDERS: { value: BabyGender; label: string }[] = [
   { value: 'girl', label: 'Girl' },
@@ -17,6 +18,7 @@ const GENDERS: { value: BabyGender; label: string }[] = [
 
 export default function ProfileScreen() {
   const theme = useTheme();
+  usePageTitle('Profile & settings');
   const profile = usePreferences((s) => s.profile);
   const updateProfile = usePreferences((s) => s.updateProfile);
   const resetProfile = usePreferences((s) => s.resetProfile);

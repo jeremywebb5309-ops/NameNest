@@ -16,12 +16,14 @@ import { usePreferences } from '@/store/preferences';
 import { useTheme } from '@/theme';
 import { NAMING_STYLES, STYLE_LABELS, type NamingStyle } from '@/types/name';
 import { cleanNameInput } from '@/utils/text';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const PAGE = 6;
 const lookup = (n: string) => nameRepository.lookupByName(n);
 
 export default function BuilderScreen() {
   const theme = useTheme();
+  usePageTitle('Name Builder');
   const params = useLocalSearchParams<{ first?: string }>();
   const profile = usePreferences((s) => s.profile);
   const [first, setFirst] = useState(params.first ?? '');
@@ -239,10 +241,7 @@ export default function BuilderScreen() {
                           {dFirst} {m.name} {dLast}
                         </AppText>
                         <AppText variant="caption" muted numberOfLines={1}>
-                          {m.name}:{' '}
-                          {m.verification === 'disputed' && m.meaning === 'Uncertain'
-                            ? 'meaning uncertain'
-                            : m.meaning}
+                          {m.name}: {m.verification === 'disputed' && m.meaning === 'Uncertain' ? 'meaning uncertain' : m.meaning}
                         </AppText>
                       </View>
                     </Pressable>

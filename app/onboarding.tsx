@@ -11,6 +11,7 @@ import { usePreferences, type UserProfile } from '@/store/preferences';
 import { useTheme } from '@/theme';
 import { NAMING_STYLES, STYLE_LABELS, type BabyGender, type LengthPreference, type PopularityLevel } from '@/types/name';
 import { cleanNameInput } from '@/utils/text';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 const MEANINGS = ['Joy', 'Light', 'Grace', 'Strength', 'Wisdom', 'Gift', 'Blessed', 'Noble', 'Peace', 'Nature'];
 
@@ -46,6 +47,7 @@ function toggle<T>(list: T[], v: T) {
 
 export default function OnboardingScreen() {
   const theme = useTheme();
+  usePageTitle('Welcome');
   const insets = useSafeAreaInsets();
   const stored = usePreferences((s) => s.profile);
   const updateProfile = usePreferences((s) => s.updateProfile);

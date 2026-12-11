@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="%LANG_ISO_CODE%">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <!-- viewport-fit=cover lets the app read the iPhone safe-area insets when opened from the Home Screen. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>%WEB_TITLE% · Baby name ideas you’ll both love</title>
+    <meta
+      name="description"
+      content="Swipe through baby names, see how first and middle names flow together, and keep a shortlist you love. Free, no account needed."
+    />
+
+    <!-- Browser tab, Home Screen and install icons -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#F7F4ED" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1C1F1B" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Nest of Names" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <!-- Link previews (iMessage, WhatsApp, Facebook, X, Slack, ...). Crawlers need absolute URLs. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nest of Names" />
+    <meta property="og:title" content="Nest of Names · Baby name ideas you’ll both love" />
+    <meta
+      property="og:description"
+      content="Swipe through baby names, see how first and middle names flow together, and keep a shortlist you love. Free, no account needed."
+    />
+    <meta property="og:url" content="https://nestofnames.com/" />
+    <meta property="og:image" content="https://nestofnames.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Nest of Names: Find a name you’ll love for a lifetime." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nest of Names · Baby name ideas you’ll both love" />
+    <meta
+      name="twitter:description"
+      content="Swipe through baby names, see how first and middle names flow together, and keep a shortlist you love."
+    />
+    <meta name="twitter:image" content="https://nestofnames.com/og-image.png" />
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+        /* Matches the page colour around the app column, so there is no white flash while it loads. */
+        background-color: #efeadf;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background-color: #30352e;
+        }
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  </head>
+
+  <body>
+    <noscript> You need to enable JavaScript to use Nest of Names. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  </body>
+</html>

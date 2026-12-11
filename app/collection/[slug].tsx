@@ -7,12 +7,14 @@ import { NameRow } from '@/features/explore/NameRow';
 import { useNameSearch } from '@/hooks/useNames';
 import { nameRepository } from '@/services';
 import { useTheme } from '@/theme';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function CollectionScreen() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const collection = getCollection(slug ?? '');
+  usePageTitle(collection?.title ?? 'Collections');
   const results = useNameSearch(collection?.filters ?? { query: '__none__' });
   const items = results.data?.pages.flatMap((p) => p.items) ?? [];
 

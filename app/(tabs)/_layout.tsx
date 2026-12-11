@@ -8,8 +8,9 @@ import { useTheme } from '@/theme';
 /**
  * Native bottom tabs (UITabBarController on iOS, BottomNavigationView on
  * Android). iOS uses SF Symbols; Android uses Ionicons rendered as images.
+ * The web uses `_layout.web.tsx` instead.
  */
-// Vector-icon rasterisation is native-only; web falls back to labels.
+// Vector-icon rasterisation is native-only.
 const androidIcon = (name: keyof typeof Ionicons.glyphMap) =>
   Platform.OS === 'web' ? undefined : <NativeTabs.Trigger.VectorIcon family={Ionicons} name={name} />;
 

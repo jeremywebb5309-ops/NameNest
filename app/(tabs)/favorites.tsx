@@ -5,16 +5,19 @@ import { Pressable, View } from 'react-native';
 import { AppText, Card, Chip, EmptyState, IconButton, LoadingState, Screen, ScreenHeader } from '@/components';
 import { ScoreBadge } from '@/features/builder/ScoreBadge';
 import { NameRow } from '@/features/explore/NameRow';
+import { InstallBanner } from '@/features/install/InstallBanner';
 import { useNamesByIds } from '@/hooks/useNames';
 import { haptics } from '@/services/haptics';
 import { shareText } from '@/services/share';
 import { useInteractions } from '@/store/interactions';
 import { useTheme } from '@/theme';
+import { usePageTitle } from '@/hooks/usePageTitle';
 
 type Segment = 'saved' | 'liked' | 'combos';
 
 export default function FavoritesScreen() {
   const theme = useTheme();
+  usePageTitle('Favorites');
   const [segment, setSegment] = useState<Segment>('saved');
   const favorites = useInteractions((s) => s.favorites);
   const shortlist = useInteractions((s) => s.shortlist);
@@ -45,6 +48,7 @@ export default function FavoritesScreen() {
           ) : undefined
         }
       />
+      {favorites.length + likedIds.length > 0 ? <InstallBanner /> : null}
       <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="tablist">
         <Chip label={`Saved · ${favorites.length}`} selected={segment === 'saved'} onPress={() => setSegment('saved')} />
         <Chip label={`Liked · ${likedIds.length}`} selected={segment === 'liked'} onPress={() => setSegment('liked')} />
