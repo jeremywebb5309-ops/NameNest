@@ -297,10 +297,7 @@ function labelFor(url: string): string {
   return `${site}: ${page}`;
 }
 
-export type CheckedSource =
-  | { kind: 'page'; source: SourceRef }
-  | { kind: 'bible' }
-  | undefined;
+export type CheckedSource = { kind: 'page'; source: SourceRef } | { kind: 'bible' } | undefined;
 
 /** The source a name was checked against, if it has been checked. */
 export function checkedSourceFor(name: string): CheckedSource {
