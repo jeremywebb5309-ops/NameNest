@@ -19,9 +19,10 @@
  * Row format (compact to keep the file reviewable):
  * [name, gender, origin, meaning, styles, syllables, nicknames, variants, extra?]
  */
-import type { BabyName, NamingStyle } from '@/types/name';
+import type { BabyName, NamingStyle, SourceRef } from '@/types/name';
 import { normalizeName } from '@/utils/text';
 
+import { checkedSourceFor } from './nameSources';
 import type { Row } from './nameRows';
 import { POPULAR_BOY_ROWS } from './names.popular.boys';
 import { POPULAR_GIRL_ROWS } from './names.popular.girls';
@@ -360,8 +361,8 @@ const ROWS: Row[] = [
   [
     'Susanna',
     'girl',
-    'Hebrew',
-    'Lily',
+    'Hebrew (from Egyptian)',
+    'Lily (from an older Egyptian word for lotus)',
     'biblical vintage elegant',
     3,
     'Susie, Anna, Zuzu',
@@ -404,7 +405,7 @@ const ROWS: Row[] = [
     'Alys',
     { sig: 'Lewis Carroll’s "Alice’s Adventures in Wonderland" (1865).' },
   ],
-  ['Amelia', 'girl', 'Germanic', 'Work, industrious', 'vintage elegant', 4, 'Millie, Mia, Amy', 'Amalia', {}],
+  ['Amelia', 'girl', 'Germanic', 'From the Germanic element amal', 'vintage elegant', 4, 'Millie, Mia, Amy', 'Amalia', { dispute: 'The Germanic element amal is read as "work" by some sources and as "vigor, bravery" by others.' }],
   ['Astrid', 'girl', 'Old Norse', 'Divinely beautiful', 'european strong', 2, 'Asta', 'Astri', {}],
   [
     'Audrey',
@@ -477,7 +478,7 @@ const ROWS: Row[] = [
   ['Claire', 'girl', 'Latin (via French)', 'Clear, bright', 'traditional elegant short', 1, '', 'Clare, Clara', {}],
   ['Clara', 'girl', 'Latin', 'Clear, bright', 'vintage elegant', 2, 'Clare', 'Claire, Klara', {}],
   ['Colette', 'girl', 'Greek (via French)', 'Victory of the people (from Nicole)', 'european elegant', 2, 'Coco', 'Collette', {}],
-  ['Cora', 'girl', 'Greek', 'Maiden', 'vintage short', 2, 'Corie', 'Kora', {}],
+  ['Cora', 'girl', 'Greek', 'Maiden', 'vintage short', 2, 'Corie', 'Kora', { dispute: 'Often linked to Greek kore, "maiden"; the name became popular through a character in The Last of the Mohicans, and its first use is not certain.' }],
   [
     'Daisy',
     'girl',
@@ -519,7 +520,7 @@ const ROWS: Row[] = [
     },
   ],
   ['Emma', 'girl', 'Germanic', 'Whole, universal', 'timeless short', 2, 'Em, Emmy', '', {}],
-  ['Emmeline', 'girl', 'Germanic (via French)', 'Whole, universal', 'vintage elegant', 3, 'Emmy, Lina', 'Emmaline', {}],
+  ['Emmeline', 'girl', 'Germanic (via Norman French)', 'From the Germanic element amal', 'vintage elegant', 3, 'Emmy, Lina', 'Emmaline', { dispute: 'The Germanic element amal is read as "work" by some sources and as "vigor, bravery" by others.' }],
   [
     'Evelyn',
     'girl',
@@ -600,7 +601,7 @@ const ROWS: Row[] = [
     'Imogen',
     'girl',
     'English (Shakespearean)',
-    'Uncertain',
+    'Uncertain; perhaps girl, maiden',
     'elegant european rare',
     3,
     'Immy, Midge',
@@ -608,7 +609,7 @@ const ROWS: Row[] = [
     {
       pron: 'IM-oh-jen',
       sig: 'Heroine of Shakespeare’s "Cymbeline".',
-      dispute: 'Probably a printing error for Innogen; the meaning of Innogen is itself uncertain.',
+      dispute: 'Probably a misprint for Innogen in Shakespeare\'s Cymbeline. Innogen is often traced to Gaelic for "girl, maiden", but this is not settled.',
     },
   ],
   ['Ingrid', 'girl', 'Old Norse', 'Beautiful (associated with the god Ing)', 'european strong', 2, 'Inga', '', {}],
@@ -714,7 +715,7 @@ const ROWS: Row[] = [
     { pron: 'OT-ih-lee' },
   ],
   ['Rose', 'girl', 'Latin', 'The rose flower', 'timeless short nature', 1, 'Rosie', 'Rosa', {}],
-  ['Savannah', 'girl', 'Taíno (via Spanish)', 'Treeless grassland', 'southern nature', 3, 'Savvy, Anna', 'Savanna', {}],
+  ['Savannah', 'girl', 'English (word and place name)', 'Grassy plain; also the city of Savannah, Georgia', 'southern nature', 3, 'Savvy, Anna', 'Savanna', {}],
   [
     'Scarlett',
     'girl',
@@ -820,7 +821,7 @@ const ROWS: Row[] = [
     'Barnabas',
     'boy',
     'Aramaic',
-    'Son of encouragement (as given in Acts)',
+    'Son of consolation (as given in Acts 4:36)',
     'biblical rare vintage',
     3,
     'Barney',
@@ -865,7 +866,7 @@ const ROWS: Row[] = [
     {
       bible: 'Numbers 13',
       sig: 'One of the two faithful spies sent into Canaan.',
-      dispute: 'Often linked to the Hebrew word for "dog"; other interpretations ("whole-hearted") are later traditions.',
+      dispute: 'Often linked to the Hebrew word for "dog"; "faithful" and "whole-hearted" are also common readings.',
     },
   ],
   [
@@ -1548,24 +1549,24 @@ const ROWS: Row[] = [
     'Wilhelm, Guillaume',
     {},
   ],
-  ['Wyatt', 'boy', 'Old English', 'Brave in war', 'southern modern', 2, 'Wy', '', {}],
+  ['Wyatt', 'boy', 'English (from a Norman surname)', 'From Guyot, a pet form of Guy (Germanic "wood")', 'southern modern', 2, 'Wy', '', {}],
   ['Vance', 'boy', 'Old English', 'Marshland', 'short southern', 1, '', '', {}],
 
   // ───────────── Gender-neutral ─────────────
   [
     'Arden',
     'neutral',
-    'English (place name)',
-    'Named for the Forest of Arden',
+    'English (place name, from Celtic)',
+    'From a place name, as in the Forest of Arden; from a Celtic word for "high"',
     'nature neutral rare',
     2,
     '',
     '',
     { sig: 'Setting of Shakespeare’s "As You Like It".' },
   ],
-  ['Avery', 'neutral', 'Norman English', 'Elf ruler (from Alberich)', 'modern neutral', 3, '', '', {}],
+  ['Avery', 'neutral', 'English (Norman)', 'Elf counsel (a Norman form of Alfred)', 'modern neutral', 3, '', '', {}],
   ['Blair', 'neutral', 'Scottish Gaelic', 'Plain, field', 'neutral short', 1, '', '', {}],
-  ['Eden', 'neutral', 'Hebrew', 'Delight (the Garden of Eden)', 'biblical neutral nature', 2, '', '', { bible: 'Genesis 2:8' }],
+  ['Eden', 'neutral', 'Hebrew', 'Delight (the Garden of Eden)', 'biblical neutral nature', 2, '', '', { dispute: 'Usually read as "delight"; a link to a Sumerian word for "plain" or "steppe" is also proposed.',  bible: 'Genesis 2:8' }],
   ['Ellis', 'neutral', 'English (from Elias)', 'My God is Yahweh (from Elijah)', 'neutral vintage', 2, '', '', {}],
   [
     'Emerson',
@@ -1637,9 +1638,15 @@ function toRecord(row: Row): BabyName {
   const [name, gender, origin, meaning, styles, syllables, nicknames, variants, extra = {}] = row;
   const normalized = normalizeName(name);
   const isDisputed = Boolean(extra.dispute);
-  const sources = [EDITORIAL_SOURCE];
+  const checked = checkedSourceFor(name);
+  const sources: SourceRef[] = [];
   if (extra.bible) {
-    sources.unshift({ label: `Bible (KJV, public domain): ${extra.bible}` });
+    sources.push({ label: `Bible (KJV, public domain): ${extra.bible}` });
+  }
+  if (checked?.kind === 'page') {
+    sources.push(checked.source);
+  } else if (!checked) {
+    sources.push(EDITORIAL_SOURCE);
   }
   return {
     id: `${normalized}-${gender}`,
@@ -1655,7 +1662,7 @@ function toRecord(row: Row): BabyName {
     variants: splitList(variants),
     significance: extra.sig,
     biblical: Boolean(extra.bible),
-    verification: isDisputed ? 'disputed' : 'needs_review',
+    verification: isDisputed ? 'disputed' : checked ? 'verified' : 'needs_review',
     disputeNote: extra.dispute,
     sources,
   };
