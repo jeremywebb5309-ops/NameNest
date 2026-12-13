@@ -13,7 +13,7 @@
 - `src/data/names.popular.girls.ts`, `names.popular.boys.ts`, `names.popular.neutral.ts` — 741 popular US names added in December 2026. They were picked from common recent US usage; their ranks are not stored and come only from the SSA import below. Where an etymology is unclear, the meaning describes what the name is named for (a place, a family name, a plant) rather than guessing.
 - Shared row format: `src/data/nameRows.ts`.
 - Written by the Nest of Names team from widely documented etymologies.
-- **Verification status (December 11, 2026):** 323 names checked against Wikipedia or Wiktionary. 230 are `verified`, 44 are `disputed` with the page cited, and 49 stay `needs_review` because the pages gave no etymology or only partly supported the entry. The other 635 names have not been checked yet: 568 are `needs_review` and 67 are `disputed` without a cited page.
+- **Verification status (December 13, 2026):** 657 names checked against Wikipedia or Wiktionary. 443 are `verified`, 87 are `disputed` with the page cited, and 127 stay `needs_review` because the pages gave no etymology or only partly supported the entry. The other 301 names have not been checked yet: 266 are `needs_review` and 35 are `disputed` without a cited page.
 - Checked pages are listed in `src/data/nameSources.ts`. A listed name shows the page as its source (CC BY-SA 4.0) and is `verified` unless its row has a dispute note.
 - Biblical references cite chapters of the King James Version (public domain).
 - Automated checks (`tests/seedData.test.ts`): unique IDs, each spelling listed once, valid styles, disputed records explain themselves, biblical names cite a verse, syllable counts sanity-checked.
