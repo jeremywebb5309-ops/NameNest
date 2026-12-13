@@ -5,7 +5,7 @@
 Nest of Names helps expecting parents discover, personalise, compare and agree on a
 baby name. It is a native iOS and Android app built with React Native and Expo.
 
-> The web app will live at nestofnames.com. A trademark check on the name is still to do before the store launch.
+> The web app is published to nestofnames.com from `main` (see [Web hosting](#web-hosting)). A trademark check on the name is still to do before the store launch.
 
 ## Status
 
@@ -98,3 +98,14 @@ in the app — server secrets live in Supabase Edge Function secrets.
 ## Licenses
 - Fonts: Playfair Display and Inter — SIL Open Font License 1.1 (free for commercial use).
 - Popularity data (once imported): U.S. Social Security Administration, public domain.
+
+## Web hosting
+
+The web app is a single-page app hosted on GitHub Pages at https://nestofnames.com.
+`.github/workflows/deploy-web.yml` runs `npm run check` and `npx expo export -p web` on every
+pull request, and on every push to `main` it also publishes `dist/` to Pages. `404.html` is a
+copy of `index.html`, so links like `/name/olivia` open the app directly.
+
+One-time setup: repository **Settings > Pages** source set to **GitHub Actions**, custom domain
+`nestofnames.com`, **Enforce HTTPS** on; DNS at the registrar has the four GitHub Pages `A`
+records (and `AAAA` records) on the apex and a `www` `CNAME` to `jeremywebb5309-ops.github.io`.
