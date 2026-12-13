@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Alert, View } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
 import { AppText, Button, Card, Chip, Field, Screen } from '@/components';
 import { nameRepository } from '@/services';
 import { useInteractions } from '@/store/interactions';
@@ -25,11 +25,17 @@ export default function ProfileScreen() {
   const clearAll = useInteractions((s) => s.clearAll);
   const resetPassed = useInteractions((s) => s.resetPassed);
 
-  const confirm = (title: string, message: string, onOk: () => void) =>
+  // Alert.alert with buttons does nothing on react-native-web, so the browser's own dialog is used there.
+  const confirm = (title: string, message: string, onOk: () => void) => {
+    if (Platform.OS === 'web') {
+      if (typeof window !== 'undefined' && window.confirm(`${title}\n\n${message}`)) onOk();
+      return;
+    }
     Alert.alert(title, message, [
       { text: 'Cancel', style: 'cancel' },
       { text: 'Continue', style: 'destructive', onPress: onOk },
     ]);
+  };
 
   return (
     <Screen scroll edges={['bottom']}>
