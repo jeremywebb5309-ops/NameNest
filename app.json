@@ -18,7 +18,7 @@
     "android": {
       "package": "com.nestofnames.app",
       "adaptiveIcon": {
-        "backgroundColor": "#F7F4ED",
+        "backgroundColor": "#414A37",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
