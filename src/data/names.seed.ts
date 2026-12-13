@@ -1486,7 +1486,7 @@ const ROWS: Row[] = [
     1,
     '',
     'Myles',
-    { dispute: 'Possibly from Latin "miles" (soldier) or a Slavic element meaning "dear"; the origin is debated.' },
+    { dispute: 'Possibly a form of Michael shaped by Latin miles ("soldier"); Slavic and Persian origins are also proposed.' },
   ],
   [
     'Oliver',
@@ -1508,11 +1508,11 @@ const ROWS: Row[] = [
     2,
     '',
     'Owain',
-    { dispute: 'Possibly from Latin Eugenius ("well born"), or a native Welsh root.' },
+    { dispute: 'Usually traced to Latin Eugenius ("well born"); it can also come from the French name Ouen.' },
   ],
   ['Reid', 'boy', 'Old English', 'Red (for red hair or a ruddy complexion)', 'short modern', 1, '', 'Reed', {}],
   ['Rhys', 'boy', 'Welsh', 'Ardor, enthusiasm', 'european short', 1, '', 'Reece', { pron: 'REESE' }],
-  ['Sebastian', 'boy', 'Greek (via Latin)', 'Venerable (from sebastos)', 'elegant european', 4, 'Seb, Bash', '', {}],
+  ['Sebastian', 'boy', 'Greek (via Latin)', 'Man from Sebastia (from sebastos, venerable)', 'elegant european', 4, 'Seb, Bash', '', {}],
   [
     'Soren',
     'boy',
@@ -1607,7 +1607,7 @@ const ROWS: Row[] = [
   ['Remy', 'neutral', 'French', 'Oarsman (from Remigius)', 'neutral european', 2, '', 'Rémy', {}],
   ['River', 'neutral', 'English', 'River', 'nature neutral modern', 2, '', '', {}],
   ['Rowan', 'neutral', 'Irish / English', 'Little red one; also the rowan tree', 'nature neutral', 2, 'Ro', 'Roan', {}],
-  ['Sage', 'neutral', 'Latin (via French)', 'Wise; also the herb', 'nature neutral short', 1, '', '', {}],
+  ['Sage', 'neutral', 'English', 'Wise; also the herb', 'nature neutral short', 1, '', '', {}],
   ['Sawyer', 'neutral', 'English (occupational)', 'One who saws wood', 'neutral southern modern', 2, '', '', {}],
   [
     'Shiloh',
