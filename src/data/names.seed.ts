@@ -1002,7 +1002,7 @@ const ROWS: Row[] = [
     {
       bible: '1 Samuel 16',
       sig: 'Father of King David.',
-      dispute: '"Gift" is a common interpretation, but the derivation is uncertain.',
+      dispute: 'Readings include "gift", "king" and "God exists"; the derivation is uncertain.',
     },
   ],
   [
@@ -1053,7 +1053,7 @@ const ROWS: Row[] = [
     'Josiah',
     'boy',
     'Hebrew',
-    'Uncertain',
+    'Yahweh heals or supports',
     'biblical traditional strong',
     3,
     'Josh, Si',
@@ -1106,7 +1106,7 @@ const ROWS: Row[] = [
     1,
     '',
     'Lucas, Luca',
-    { bible: 'Gospel of Luke', sig: 'Physician and author of a Gospel and the Book of Acts.' },
+    { dispute: 'Either "man from Lucania" or from the Roman name Lucius ("light"); sources differ.',  bible: 'Gospel of Luke', sig: 'Physician and author of a Gospel and the Book of Acts.' },
   ],
   [
     'Matthew',
@@ -1213,7 +1213,7 @@ const ROWS: Row[] = [
     {
       bible: '1 Samuel 1',
       sig: 'Prophet and last judge of Israel, who anointed Saul and David.',
-      dispute: 'Commonly given as "God has heard" or "name of God"; both interpretations appear in sources.',
+      dispute: 'Given as "God has heard", "name of God" or "asked of God"; sources differ.',
     },
   ],
   [
@@ -1368,15 +1368,15 @@ const ROWS: Row[] = [
     2,
     'Art, Artie',
     '',
-    { sig: 'Legendary King Arthur of Britain.', dispute: 'Possibly from Celtic "bear", or from the Roman family name Artorius.' },
+    { sig: 'Legendary King Arthur of Britain.', dispute: 'Possibly from Celtic "bear" or the Roman family name Artorius; a link to the star Arcturus is also proposed.' },
   ],
-  ['Atticus', 'boy', 'Latin', 'From Attica (the region around Athens)', 'vintage modern', 3, 'Atti', '', {}],
+  ['Atticus', 'boy', 'Greek (via Latin)', 'From Attica (the region around Athens)', 'vintage modern', 3, 'Atti', '', {}],
   ['August', 'boy', 'Latin', 'Venerable, majestic', 'vintage strong', 2, 'Gus', '', {}],
   [
     'Augustine',
     'boy',
     'Latin',
-    'Venerable (from Augustus)',
+    'Increase (from Latin augere, the root of Augustus)',
     'vintage rare',
     3,
     'Gus',
