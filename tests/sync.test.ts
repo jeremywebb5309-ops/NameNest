@@ -10,6 +10,7 @@ import {
   mergeSnapshots,
   newMatches,
   normalizeInviteCode,
+  type SyncSnapshot,
 } from '@/features/together/merge';
 import { inviteLink, inviteMessage } from '@/services/partner';
 
@@ -54,14 +55,10 @@ describe('mergeList', () => {
 
 describe('mergeSnapshots and cloud changes', () => {
   it('produces the rows to write and delete', () => {
-    const remote = { decisions: { a: 'like', b: 'pass' }, favorites: ['a'], shortlist: [] } as const;
-    const local = { decisions: { a: 'like', c: 'like' }, favorites: ['c', 'a'], shortlist: ['c'] } as const;
-    const base = { decisions: { a: 'like', b: 'pass' }, favorites: ['a'], shortlist: [] };
-    const merged = mergeSnapshots(base, { ...local, favorites: [...local.favorites], shortlist: [...local.shortlist] }, {
-      decisions: { ...remote.decisions },
-      favorites: [...remote.favorites],
-      shortlist: [],
-    });
+    const remote: SyncSnapshot = { decisions: { a: 'like', b: 'pass' }, favorites: ['a'], shortlist: [] };
+    const local: SyncSnapshot = { decisions: { a: 'like', c: 'like' }, favorites: ['c', 'a'], shortlist: ['c'] };
+    const base: SyncSnapshot = { decisions: { a: 'like', b: 'pass' }, favorites: ['a'], shortlist: [] };
+    const merged = mergeSnapshots(base, local, remote);
     expect(merged).toEqual({ decisions: { a: 'like', c: 'like' }, favorites: ['c', 'a'], shortlist: ['c'] });
 
     expect(decisionChanges(remote.decisions, merged.decisions)).toEqual({
@@ -80,7 +77,7 @@ describe('mergeSnapshots and cloud changes', () => {
   });
 
   it('writes nothing when both sides already agree', () => {
-    const s = { decisions: { a: 'like' as const }, favorites: ['a'], shortlist: ['a'] };
+    const s: SyncSnapshot = { decisions: { a: 'like' }, favorites: ['a'], shortlist: ['a'] };
     const merged = mergeSnapshots(s, s, s);
     expect(decisionChanges(s.decisions, merged.decisions)).toEqual({ upserts: [], deletes: [] });
     expect(favoriteChanges(favoriteRows(s), favoriteRows(merged))).toEqual({ upserts: [], deletes: [] });
