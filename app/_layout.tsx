@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Toast } from '@/components/Toast';
 import { WebFrame } from '@/components/WebFrame';
 import { track } from '@/services/analytics';
+import { startCloud } from '@/services/cloudSync';
 // Registers the browser's install listener as early as possible (web only).
 import '@/services/installPrompt';
 import { usePreferences } from '@/store/preferences';
@@ -46,6 +47,8 @@ export default function RootLayout() {
     if (ready) {
       SplashScreen.hideAsync().catch(() => {});
       track({ name: 'app_opened' });
+      // Accounts and sync (Phase 2). Does nothing when the app has no cloud settings.
+      startCloud();
     }
   }, [ready]);
 
@@ -86,6 +89,8 @@ export default function RootLayout() {
                 <Stack.Screen name="name/[id]" options={{ title: '' }} />
                 <Stack.Screen name="collection/[slug]" options={{ title: '' }} />
                 <Stack.Screen name="profile" options={{ presentation: 'modal', title: 'Profile & settings' }} />
+                <Stack.Screen name="account" options={{ presentation: 'modal', title: 'Account' }} />
+                <Stack.Screen name="join/[code]" options={{ title: '' }} />
               </Stack>
               <Toast />
             </WebFrame>

@@ -16,10 +16,10 @@ Everything runs on the phone with no account and no servers. See
 | Area | State |
 |---|---|
 | Discover (swipe), Explore (search/filters/collections), Name Builder, Favorites | Working, data stored on device |
-| Together (partner matching) | Explains the feature; **real matching needs accounts (Phase 2)** |
+| Accounts, sync, Together (partner matching) | Built; **off until the Supabase project is set up** ([steps](docs/SUPABASE_SETUP.md)) |
 | Popularity rankings | Import script ready; **official data not imported yet** |
 | Name meanings | 958 editorial drafts, **pending source verification** |
-| Accounts, cloud sync, purchases, AI, ads | Not active (database design is prepared and tested) |
+| Purchases, AI, ads | Not active |
 
 ## Run it on your phone (no Mac or Android Studio needed)
 
@@ -78,7 +78,7 @@ src/services/            NameRepository, analytics, haptics, share
 src/store/               Persisted state: preferences, interactions
 src/theme/               Colors (light/dark), type scale, spacing
 src/data/                Seed names, collections, generated popularity
-supabase/migrations/     Database schema with row-level security (Phase 2, not deployed)
+supabase/migrations/     Database schema with row-level security (run in Supabase, see docs/SUPABASE_SETUP.md)
 supabase/tests/          Database security tests
 scripts/                 Data import pipeline (SSA)
 tests/                   Jest tests
@@ -90,10 +90,13 @@ docs/                    Architecture, data sources, roadmap, phase reports
 - [Name data sources & verification](docs/DATA_SOURCES.md)
 - [Roadmap & technical debt](docs/ROADMAP.md)
 - [Phase 1 report](docs/PHASE1_REPORT.md)
+- [Turning on accounts and partner matching](docs/SUPABASE_SETUP.md)
 
 ## Configuration
-Copy `.env.example` to `.env` when Phase 2 services exist. Never put secret keys
-in the app — server secrets live in Supabase Edge Function secrets.
+Accounts and partner matching turn on when the two public Supabase settings are
+present (`.env` locally, GitHub Actions variables for the website, EAS environment
+variables for store builds). See [docs/SUPABASE_SETUP.md](docs/SUPABASE_SETUP.md).
+Never put secret keys in the app — server secrets live in Supabase Edge Function secrets.
 
 ## Licenses
 - Fonts: Playfair Display and Inter — SIL Open Font License 1.1 (free for commercial use).

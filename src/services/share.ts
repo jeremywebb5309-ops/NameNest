@@ -39,8 +39,8 @@ async function copyToClipboard(text: string): Promise<boolean> {
  * Web: uses the browser's share sheet where there is one (most phones), and
  * otherwise copies the text and link so it can be pasted anywhere.
  */
-async function shareOnWeb(message: string): Promise<boolean> {
-  const url = siteUrl();
+async function shareOnWeb(message: string, link?: string): Promise<boolean> {
+  const url = link ?? siteUrl();
   const nav = typeof navigator !== 'undefined' ? navigator : undefined;
   if (nav?.share) {
     try {
@@ -56,10 +56,10 @@ async function shareOnWeb(message: string): Promise<boolean> {
   return copied;
 }
 
-async function shareMessage(message: string): Promise<boolean> {
-  if (Platform.OS === 'web') return shareOnWeb(message);
+async function shareMessage(message: string, link?: string): Promise<boolean> {
+  if (Platform.OS === 'web') return shareOnWeb(message, link);
   try {
-    const result = await Share.share({ message });
+    const result = await Share.share({ message: link ? `${message} ${link}` : message });
     return result.action === Share.sharedAction;
   } catch {
     return false;
@@ -79,4 +79,9 @@ export function shareName(name: BabyName): Promise<boolean> {
 
 export function shareText(message: string): Promise<boolean> {
   return shareMessage(message);
+}
+
+/** Shares a message with a specific link (the link is added once, in the form each platform expects). */
+export function shareWithLink(message: string, link: string): Promise<boolean> {
+  return shareMessage(message, link);
 }

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Alert, Platform, View } from 'react-native';
 import { AppText, Button, Card, Chip, Field, Screen } from '@/components';
 import { nameRepository } from '@/services';
+import { useAccount } from '@/store/account';
 import { useInteractions } from '@/store/interactions';
 import { usePreferences } from '@/store/preferences';
 import { useTheme } from '@/theme';
@@ -24,6 +25,9 @@ export default function ProfileScreen() {
   const resetProfile = usePreferences((s) => s.resetProfile);
   const clearAll = useInteractions((s) => s.clearAll);
   const resetPassed = useInteractions((s) => s.resetPassed);
+  const accountStatus = useAccount((s) => s.status);
+  const email = useAccount((s) => s.email);
+  const signedIn = accountStatus === 'signedIn';
 
   // Alert.alert with buttons does nothing on react-native-web, so the browser's own dialog is used there.
   const confirm = (title: string, message: string, onOk: () => void) => {
@@ -90,6 +94,23 @@ export default function ProfileScreen() {
         </View>
       </Card>
 
+      {accountStatus !== 'off' ? (
+        <Card style={{ gap: theme.spacing.md }}>
+          <AppText variant="heading">Account</AppText>
+          <AppText muted variant="bodySmall">
+            {signedIn
+              ? `Signed in as ${email ?? 'you'}. Your likes and favorites sync to your account.`
+              : 'Optional. Sign in to keep your names on all your devices and match with your partner.'}
+          </AppText>
+          <Button
+            variant="secondary"
+            label={signedIn ? 'Manage account' : 'Sign in or create account'}
+            icon="person-circle-outline"
+            onPress={() => router.push('/account')}
+          />
+        </Card>
+      ) : null}
+
       <Card style={{ gap: theme.spacing.md }}>
         <AppText variant="heading">Premium</AppText>
         <AppText muted>
@@ -100,7 +121,9 @@ export default function ProfileScreen() {
       <Card style={{ gap: theme.spacing.md }}>
         <AppText variant="heading">Your data</AppText>
         <AppText muted variant="bodySmall">
-          Everything is stored only on this device. No account is required and nothing is sent to our servers.
+          {signedIn
+            ? 'Your names are saved on this device and synced to your account. Your first name is shared with a partner you connect with.'
+            : 'Everything is stored only on this device. No account is required and nothing is sent to our servers.'}
         </AppText>
         <Button
           variant="secondary"
@@ -121,7 +144,9 @@ export default function ProfileScreen() {
           onPress={() =>
             confirm(
               'Erase all data?',
-              'This permanently deletes your preferences, likes, favorites and saved combinations from this device.',
+              signedIn
+                ? 'This permanently deletes your preferences, likes, favorites and saved combinations from this device and your account. To delete the account itself, use Manage account.'
+                : 'This permanently deletes your preferences, likes, favorites and saved combinations from this device.',
               () => {
                 clearAll();
                 resetProfile();

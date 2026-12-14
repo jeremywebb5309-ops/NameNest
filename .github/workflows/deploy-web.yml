@@ -33,6 +33,11 @@ jobs:
 
       - name: Export the web build
         run: npx expo export -p web
+        env:
+          # Public Supabase settings, from the repository's Actions variables (Settings → Secrets and variables →
+          # Actions → Variables). While they are empty, the site is built without accounts, exactly as before.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
 
       - name: Prepare for GitHub Pages
         run: |
