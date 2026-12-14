@@ -174,7 +174,8 @@ function Matches({ partner }: { partner: Partner }) {
   const ids = useMemo(() => (matches.data ?? []).map((m) => m.nameId), [matches.data]);
   const names = useNamesByIds(ids);
   const disconnect = useDisconnectPartner();
-  const [fresh, setFresh] = useState<Set<string>>(new Set());
+  // Matches you hadn't seen when you opened this screen get a "New" badge.
+  const [seenAtOpen] = useState(() => new Set(useSyncState.getState().seenMatches));
   const partnerName = partner.name?.trim() || 'your partner';
 
   // Celebrate names that became matches since you last looked.
@@ -183,12 +184,12 @@ function Matches({ partner }: { partner: Partner }) {
     const seen = useSyncState.getState().seenMatches;
     const added = newMatches(ids, seen);
     if (added.length) {
-      setFresh((prev) => new Set([...prev, ...added]));
       haptics.success();
       showToast(added.length === 1 ? 'It’s a match! You both love a new name.' : `${added.length} new matches!`);
       useSyncState.setState({ seenMatches: [...seen, ...added].slice(-2000) });
     }
   }, [matches.data, ids]);
+  const isNew = (id: string) => !seenAtOpen.has(id);
 
   return (
     <>
@@ -223,7 +224,7 @@ function Matches({ partner }: { partner: Partner }) {
               <NameRow
                 name={n}
                 right={
-                  fresh.has(n.id) ? (
+                  isNew(n.id) ? (
                     <AppText variant="label" color={theme.colors.heart}>
                       New
                     </AppText>
