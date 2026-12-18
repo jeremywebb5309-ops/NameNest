@@ -27,13 +27,16 @@ Legend: ✅ done · 🟡 prepared (designed/tested, not active) · ⬜ not start
 - ⬜ Static hosting at nestofnames.com (with single-page app fallback)
 
 ## Phase 2 — Connected application
-- 🟡 Supabase schema with row-level security, partner invites/matches functions (tested locally)
-- ⬜ Create Supabase project (free tier) and apply migration
-- ⬜ Import SSA data into `name_popularity`; expand name table
-- ⬜ Sign in with Apple / Google / email (Supabase Auth); secure token storage
-- ⬜ `SupabaseNameRepository`; sync likes, favorites, combos (offline-first)
-- ⬜ Partner invites (code + link), mutual matches with celebration, shared shortlist
-- ⬜ Data export + in-app account deletion
+- ✅ Supabase schema with row-level security, partner invites/matches functions (tested locally)
+- ✅ Second migration: personal rows no longer need the cloud names table, partner first name, invite reuse, in-app account deletion (tested locally)
+- ✅ Sign in by emailed code (Supabase Auth), optional; app works fully without it and with no cloud settings
+- ✅ Offline-first sync of likes, passes, favorites and shortlist (three-way merge, tested)
+- ✅ Partner invites (code + link `nestofnames.com/join/CODE`), mutual matches with celebration, disconnect
+- ✅ In-app account deletion
+- ⬜ **You: create the Supabase project and turn it on** (see [SUPABASE_SETUP.md](SUPABASE_SETUP.md))
+- ⬜ Sync saved combinations; shared shortlist between partners; data export
+- ⬜ Sign in with Apple / Google (optional extra)
+- ⬜ Import SSA data into `name_popularity`; `SupabaseNameRepository` for the future website
 - ⬜ Begin meaning/origin verification pass
 
 ## Phase 3 — Monetisation & intelligence

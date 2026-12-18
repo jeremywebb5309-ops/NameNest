@@ -42,12 +42,15 @@ tests/                Automated tests (Jest)
 | 10 | **Partner matches computed in the database** (`partner_matches()`) | A partner can never download the other person's passes — privacy by construction | Yes |
 | 11 | **Popularity from official SSA files** via a repeatable script | Public-domain, authoritative; no scraping | Yes |
 | 12 | **Analytics facade, no provider yet** | Event list is defined and privacy-checked by types; provider choice deferred (PostHog suggested) | Yes |
+| 13 | **Optional accounts by emailed code; cloud off when settings are missing** | Works on web, iPhone and Android with no store-specific sign-in setup; the live site never breaks before the backend exists | Yes (Apple/Google sign-in can be added) |
+| 14 | **Three-way merge sync** (`src/features/together/merge.ts`) | The device stays the source the app reads (works offline); changes made on this device win, everything else follows the cloud | Yes |
 
 ## Data flow
 
 ```
 Swipe ─▶ useInteractions.decide() ─▶ AsyncStorage (device)
-                                 └▶ (Phase 2) sync to name_interactions table
+                                 └▶ (signed in) cloudSync.syncNow() ─▶ name_interactions / favorites tables
+Together ─▶ partner_matches() (database function; returns only names both partners liked)
 Screen ─▶ useNameSearch() ─▶ nameRepository.search() ─▶ seed data (Phase 1) / Supabase (Phase 2)
 Builder ─▶ scoreFullName() / suggestMiddleNames()  (pure functions, offline)
 ```

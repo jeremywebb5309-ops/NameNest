@@ -33,6 +33,11 @@ jobs:
 
       - name: Export the web build
         run: npx expo export -p web
+        env:
+          # Public Supabase settings, from the repository's Actions variables (Settings → Secrets and variables →
+          # Actions → Variables). While they are empty, the site is built without accounts, exactly as before.
+          EXPO_PUBLIC_SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
 
       - name: Prepare for GitHub Pages
         run: |
@@ -45,6 +50,32 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+  database:
+    # Checks the Supabase migrations and their row-level security against plain PostgreSQL.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run database tests
+        run: |
+          createdb nestofnames_test
+          psql -d nestofnames_test -v ON_ERROR_STOP=1 -q \
+            -f supabase/tests/00_supabase_stub.sql \
+            -f supabase/migrations/20261209000000_initial_schema.sql \
+            -f supabase/migrations/20261214000000_accounts_and_partners.sql \
+            -f supabase/tests/10_rls.sql \
+            -f supabase/tests/20_accounts_partners.sql
 
   deploy:
     if: github.event_name != 'pull_request'
