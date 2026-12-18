@@ -13,6 +13,7 @@ psql -d nestofnames_test -v ON_ERROR_STOP=1 \
   -f supabase/tests/00_supabase_stub.sql \
   -f supabase/migrations/20261209000000_initial_schema.sql \
   -f supabase/migrations/20261214000000_accounts_and_partners.sql \
+  -f supabase/migrations/20261218133000_revoke_anon_partner_member_check.sql \
   -f supabase/tests/10_rls.sql \
   -f supabase/tests/20_accounts_partners.sql
 ```

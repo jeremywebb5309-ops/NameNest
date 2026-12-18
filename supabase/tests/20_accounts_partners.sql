@@ -92,6 +92,10 @@ do $$ begin
     perform public.my_partner();
     raise exception 'FAIL: anon called my_partner';
   exception when insufficient_privilege then null; end;
+  begin
+    perform public.is_active_partner_member('00000000-0000-0000-0000-000000000000');
+    raise exception 'FAIL: anon called is_active_partner_member';
+  exception when insufficient_privilege then null; end;
 end $$;
 
 -- E deletes their account from the app: their data goes, and D is no longer connected.
